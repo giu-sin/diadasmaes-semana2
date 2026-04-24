@@ -1,0 +1,3315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nescafé Pró-Energy · Pré-Tudo — Report Publination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM — NESCAFÉ PRÓ-ENERGY
+   ============================================================ */
+:root {
+  --bg-0: #0A0806;
+  --bg-1: #120F0C;
+  --bg-2: #1B1612;
+  --bg-3: #241D18;
+  --paper: #F4EDE4;
+  --paper-dim: #D9CFC2;
+
+  --accent: #E8242C;         /* Nescafé red */
+  --accent-warm: #FF6B35;    /* warm energy */
+  --accent-gold: #F5B800;    /* energy gold */
+  --accent-dim: #8B1A20;
+
+  --text-0: #FFFFFF;
+  --text-1: #E8E1D6;
+  --text-2: #A8A29A;
+  --text-3: #6B655E;
+
+  --border: rgba(244, 237, 228, 0.08);
+  --border-strong: rgba(244, 237, 228, 0.18);
+
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.25);
+  --shadow-md: 0 20px 60px rgba(0,0,0,0.45);
+  --glow-red: 0 0 40px rgba(232,36,44,0.35);
+
+  --f-serif: 'Fraunces', 'Times New Roman', serif;
+  --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--f-sans);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain overlay for whole page (premium texture) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ============================================================
+   TOP STATUS BAR (sticky)
+   ============================================================ */
+.status-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px;
+  background: rgba(10, 8, 6, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.status-bar .brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text-0);
+}
+.status-bar .brand .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+.status-bar .meta { display: flex; gap: 24px; }
+.status-bar .meta span { display: flex; align-items: center; gap: 6px; }
+.status-bar .meta b { color: var(--text-0); font-weight: 500; }
+
+.progress-line {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-gold));
+  z-index: 101;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.25); }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 120px 48px 80px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at top right, rgba(232,36,44,0.18), transparent 60%),
+    radial-gradient(ellipse at bottom left, rgba(245,184,0,0.10), transparent 55%),
+    linear-gradient(180deg, #0A0806 0%, #120F0C 100%);
+}
+
+.hero-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 32px;
+}
+.hero-eyebrow .dot-red {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1 {
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(80px, 12vw, 220px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--text-0);
+  margin-bottom: 8px;
+}
+.hero h1 .accent {
+  color: var(--accent);
+  font-style: italic;
+}
+.hero h1 .line2 {
+  display: block;
+  color: var(--text-1);
+  font-style: normal;
+  font-weight: 300;
+  font-size: 0.58em;
+  letter-spacing: -0.02em;
+  margin-top: -0.1em;
+}
+
+.hero-lead {
+  max-width: 520px;
+  margin-top: 32px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--text-1);
+  font-weight: 300;
+}
+.hero-lead strong { color: var(--text-0); font-weight: 600; }
+
+.hero-teaser {
+  margin-top: 48px;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.hero-teaser .tmetric {
+  position: relative;
+  padding-left: 18px;
+}
+.hero-teaser .tmetric::before {
+  content: ''; position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 2px; background: var(--accent);
+}
+.hero-teaser .tmetric b {
+  display: block;
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+}
+.hero-teaser .tmetric span {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-2);
+  margin-top: 6px;
+  display: block;
+}
+
+/* Coffee cup art on the right */
+.hero-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+.hero-art-circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(245,184,0,0.4), transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(232,36,44,0.5), transparent 55%),
+    linear-gradient(135deg, #2a1409, #0e0805);
+  filter: blur(2px);
+  opacity: 0.9;
+}
+.hero-art-circle::after {
+  content: '';
+  position: absolute; inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #3a1d0c, #120906 70%);
+}
+
+.hero-art .steam {
+  position: absolute;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.hero-art .mug {
+  position: relative;
+  z-index: 2;
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  text-align: center;
+  color: var(--text-0);
+  mix-blend-mode: normal;
+}
+.hero-art .mug .big {
+  display: block;
+  font-size: clamp(60px, 10vw, 140px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(232,36,44,0.5);
+}
+.hero-art .mug .sml {
+  display: block;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-top: 12px;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero-scroll-cue .line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  animation: scrolldown 2s ease-in-out infinite;
+}
+@keyframes scrolldown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ============================================================
+   GENERAL SECTION SYSTEM
+   ============================================================ */
+section { position: relative; }
+
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 120px 48px;
+}
+.wrap-narrow {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 120px 48px;
+}
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+.section-label::before {
+  content: ''; width: 28px; height: 1px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  margin-bottom: 24px;
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.section-lead {
+  max-width: 760px;
+  font-size: 18px;
+  color: var(--text-1);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 48px;
+}
+.section-lead strong { color: var(--text-0); font-weight: 600; }
+
+/* reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal.is-in { opacity: 1; transform: translateY(0); }
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.18s; }
+.reveal.delay-3 { transition-delay: 0.28s; }
+.reveal.delay-4 { transition-delay: 0.38s; }
+.reveal.delay-5 { transition-delay: 0.48s; }
+
+/* ============================================================
+   SECTION: CONCEITO
+   ============================================================ */
+.concept {
+  background: linear-gradient(180deg, #120F0C 0%, #0A0806 100%);
+  border-top: 1px solid var(--border);
+  position: relative;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.concept .section-title { font-size: clamp(44px, 5vw, 64px); }
+.concept-words {
+  display: flex; flex-direction: column; gap: 8px;
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(32px, 3.5vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.concept-words span {
+  position: relative;
+  padding-left: 24px;
+  color: var(--text-2);
+  transition: color 0.4s ease;
+}
+.concept-words span::before {
+  content: ''; position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 12px; height: 1px;
+  background: var(--accent-dim);
+  transition: width 0.5s var(--ease), background 0.4s ease;
+}
+.concept-words span.spark { color: var(--text-0); font-style: italic; }
+.concept-words span.spark::before { width: 36px; background: var(--accent); }
+.concept-words span em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.squad-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 48px;
+  max-width: 540px;
+}
+.squad-teaser .av {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-3);
+  position: relative;
+  transition: transform 0.3s var(--ease), border-color 0.3s ease;
+  cursor: pointer;
+}
+.squad-teaser .av:hover {
+  transform: translateY(-4px) scale(1.08);
+  border-color: var(--accent);
+  z-index: 2;
+}
+.squad-teaser .av img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.squad-teaser .av .count {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: var(--f-mono);
+  font-size: 11px; color: var(--text-2);
+}
+.squad-teaser-label {
+  width: 100%;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-top: 16px;
+}
+.squad-teaser-label b { color: var(--accent); font-weight: 500; }
+
+/* ============================================================
+   SECTION: BIG NUMBERS
+   ============================================================ */
+.bignums {
+  background:
+    radial-gradient(ellipse at top, rgba(232,36,44,0.12), transparent 60%),
+    var(--bg-1);
+  position: relative;
+  overflow: hidden;
+}
+.bignums::before {
+  content: 'NÚMEROS';
+  position: absolute;
+  top: 40px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(120px, 20vw, 360px);
+  color: rgba(232,36,44,0.05);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bignums .wrap { position: relative; z-index: 2; }
+
+.bignums-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.toggle-scope {
+  display: inline-flex;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 0;
+}
+.toggle-scope button {
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+.toggle-scope button.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--glow-red);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+.stat-card {
+  background: linear-gradient(180deg, rgba(244,237,228,0.03), rgba(244,237,228,0.01));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, transform 0.4s ease;
+}
+.stat-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+}
+.stat-card.hero-stat {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  background:
+    radial-gradient(ellipse at top right, rgba(232,36,44,0.25), transparent 60%),
+    linear-gradient(180deg, #1a0f0c, #0e0805);
+  border-color: rgba(232,36,44,0.3);
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 380px;
+}
+.stat-card.hero-stat::after {
+  content: '';
+  position: absolute;
+  right: -80px; bottom: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,36,44,0.25), transparent 70%);
+  filter: blur(40px);
+}
+
+.stat-num {
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: clamp(52px, 6vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat .stat-num {
+  font-size: clamp(72px, 10vw, 160px);
+  color: var(--accent);
+  text-shadow: 0 0 60px rgba(232,36,44,0.3);
+}
+.stat-label {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-top: 12px;
+}
+.stat-sublabel {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  font-weight: 300;
+}
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 12px;
+  background: rgba(245,184,0,0.12);
+  border: 1px solid rgba(245,184,0,0.3);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--accent-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.stat-badge.neg {
+  background: rgba(244,237,228,0.05);
+  border-color: var(--border-strong);
+  color: var(--text-2);
+}
+
+.stat-context {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.stat-context div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stat-context b {
+  color: var(--accent-gold);
+  font-family: var(--f-mono);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+}
+
+.benchmark-bar {
+  margin-top: 20px;
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.benchmark-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  border-radius: 999px;
+  width: 0;
+  transition: width 1.2s var(--ease-out);
+  box-shadow: 0 0 16px rgba(232,36,44,0.5);
+}
+.benchmark-bar .mkt {
+  position: absolute;
+  top: -4px;
+  height: 16px; width: 2px;
+  background: var(--text-2);
+}
+.benchmark-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ============================================================
+   SECTION: SQUAD (interactive)
+   ============================================================ */
+.squad {
+  background: var(--bg-0);
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-chip {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.filter-chip:hover {
+  color: var(--text-0);
+  border-color: var(--text-2);
+}
+.filter-chip.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(232,36,44,0.35);
+}
+.filter-chip .count {
+  font-family: var(--f-sans);
+  background: rgba(255,255,255,0.1);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.filter-chip.active .count {
+  background: rgba(0,0,0,0.25);
+}
+
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.influ-card {
+  background: linear-gradient(180deg, rgba(244,237,228,0.03), rgba(244,237,228,0.005));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.4s var(--ease);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.influ-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.influ-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, rgba(244,237,228,0.05), rgba(244,237,228,0.01));
+}
+.influ-card:hover::before { transform: scaleX(1); }
+.influ-card.filter-hidden {
+  opacity: 0.2;
+  filter: grayscale(70%);
+  transform: scale(0.98);
+}
+
+.influ-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.influ-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-3);
+  flex-shrink: 0;
+}
+.influ-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.influ-id {
+  flex: 1;
+  min-width: 0;
+}
+.influ-id .handle {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--text-0);
+  font-weight: 500;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.influ-id .followers {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.influ-cluster {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  background: rgba(232,36,44,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(232,36,44,0.2);
+  align-self: flex-start;
+}
+.influ-cluster.c-tudo     { background: rgba(232,36,44,0.1);  color: var(--accent);       border-color: rgba(232,36,44,0.25); }
+.influ-cluster.c-treino   { background: rgba(245,184,0,0.1);  color: var(--accent-gold);   border-color: rgba(245,184,0,0.25); }
+.influ-cluster.c-estudo   { background: rgba(255,107,53,0.1); color: var(--accent-warm);   border-color: rgba(255,107,53,0.25); }
+.influ-cluster.c-trabalho { background: rgba(138,169,255,0.1);color: #8AA9FF;              border-color: rgba(138,169,255,0.25); }
+.influ-cluster.c-big      { background: rgba(244,237,228,0.08); color: var(--text-0);      border-color: var(--border-strong); }
+.influ-cluster.c-opo      { background: rgba(0,212,170,0.1);  color: #00D4AA;              border-color: rgba(0,212,170,0.25); }
+
+.influ-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.influ-metrics > div { display: flex; flex-direction: column; gap: 2px; }
+.influ-metrics b {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.influ-metrics span {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  color: var(--text-2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.influ-highlight {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.45;
+  font-weight: 300;
+}
+.influ-highlight b {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+.influ-card.featured {
+  grid-column: span 2;
+  background:
+    radial-gradient(ellipse at right, rgba(232,36,44,0.15), transparent 50%),
+    linear-gradient(180deg, rgba(244,237,228,0.04), rgba(244,237,228,0.01));
+  border-color: rgba(232,36,44,0.3);
+}
+.influ-card.featured .influ-avatar { width: 72px; height: 72px; }
+.influ-card.featured .influ-id .handle { font-size: 15px; }
+.influ-card.featured .influ-metrics b { font-size: 28px; }
+
+@media (max-width: 900px) {
+  .influ-card.featured { grid-column: span 1; }
+}
+
+/* ============================================================
+   SECTION: PERFORMANCE POR FORMATO
+   ============================================================ */
+.formats {
+  background: linear-gradient(180deg, #0A0806 0%, #120F0C 100%);
+  border-top: 1px solid var(--border);
+}
+.format-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+  overflow-x: auto;
+  padding-bottom: 0;
+}
+.format-tab {
+  background: transparent;
+  border: none;
+  padding: 20px 28px;
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--text-3);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+.format-tab:hover { color: var(--text-1); }
+.format-tab.active { color: var(--text-0); font-weight: 600; }
+.format-tab .n {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  margin-left: 8px;
+  letter-spacing: 0.1em;
+}
+.format-tab.active .n { color: var(--accent); }
+.format-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.4s var(--ease);
+}
+.format-tab.active::after { transform: scaleX(1); }
+
+.format-panel {
+  display: none;
+  animation: fadeUp 0.5s var(--ease-out);
+}
+.format-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.format-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+@media (max-width: 1000px) { .format-layout { grid-template-columns: 1fr; } }
+
+.format-headline {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.1;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.format-headline em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 700;
+}
+.format-body {
+  color: var(--text-1);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+.format-body strong { color: var(--text-0); font-weight: 600; }
+
+.format-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 16px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.fstat b {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+  display: block;
+}
+.fstat b.red { color: var(--accent); }
+.fstat b.gold { color: var(--accent-gold); }
+.fstat span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.destaque-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.destaque-head .label {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.destaque-head .line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Phone mockup (Instagram / TikTok style) */
+.mockups {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px 0;
+}
+.phone {
+  width: 240px;
+  height: 480px;
+  background: #000;
+  border-radius: 32px;
+  border: 8px solid #2a2420;
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.5s var(--ease);
+}
+.phone:hover { transform: translateY(-8px) rotate(-1deg); }
+.phone + .phone:hover { transform: translateY(-8px) rotate(1deg); }
+
+.phone-notch {
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 70px; height: 18px;
+  background: #000;
+  border-radius: 999px;
+  z-index: 3;
+}
+
+.phone-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.phone-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.phone-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 16px 14px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85));
+  color: #fff;
+  z-index: 2;
+}
+.phone-overlay .user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.phone-overlay .user .dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--bg-3);
+  overflow: hidden;
+  border: 1.5px solid #fff;
+}
+.phone-overlay .user .dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.phone-overlay .user .h {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: #fff;
+  font-weight: 500;
+}
+.phone-overlay .kpi {
+  display: flex;
+  gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.05em;
+}
+.phone-overlay .kpi span b {
+  color: #fff; font-weight: 600;
+}
+
+.phone-label {
+  position: absolute;
+  top: 32px; left: 12px;
+  z-index: 2;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.phone-fmtbadge {
+  position: absolute;
+  top: 32px; right: 12px;
+  z-index: 2;
+  padding: 4px 8px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  box-shadow: 0 0 16px rgba(232,36,44,0.5);
+}
+
+.sentiment-bar {
+  display: flex;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 20px 0 12px;
+}
+.sentiment-bar > div {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: #fff;
+  font-weight: 500;
+}
+.sent-pos { background: linear-gradient(135deg, #2D9D4D, #1F7A3A); }
+.sent-neu { background: linear-gradient(135deg, #4A4540, #2E2A26); }
+.sent-neg { background: linear-gradient(135deg, var(--accent), var(--accent-dim)); }
+
+.sentiment-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   SECTION: CLUSTERS
+   ============================================================ */
+.clusters {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+}
+.cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1000px) { .cluster-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.cluster-card {
+  background: linear-gradient(180deg, rgba(244,237,228,0.04), rgba(244,237,228,0.01));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), border-color 0.3s ease;
+}
+.cluster-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.cluster-card.c-tudo::before     { background: linear-gradient(90deg, var(--accent), var(--accent-warm)); }
+.cluster-card.c-treino::before   { background: linear-gradient(90deg, var(--accent-gold), var(--accent-warm)); }
+.cluster-card.c-estudo::before   { background: linear-gradient(90deg, var(--accent-warm), var(--accent)); }
+.cluster-card.c-trabalho::before { background: linear-gradient(90deg, #8AA9FF, #4A6FD4); }
+.cluster-card:hover { transform: translateY(-6px); border-color: var(--border-strong); }
+
+.cluster-card .kicker {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 12px;
+}
+.cluster-card h3 {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-0);
+  margin-bottom: 8px;
+}
+.cluster-card h3 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.cluster-card .meta {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.cluster-card .big-num {
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  margin-bottom: 6px;
+}
+.cluster-card .big-num-label {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+}
+
+.cluster-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.cluster-mini b {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-0);
+  display: block;
+}
+.cluster-mini span {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cluster-perf {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(245,184,0,0.1);
+  border: 1px solid rgba(245,184,0,0.25);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+.cluster-perf::before {
+  content: '↑';
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ============================================================
+   SECTION: CA FREMDER (EXTRA)
+   ============================================================ */
+.fremder {
+  background:
+    radial-gradient(ellipse at top left, rgba(0,212,170,0.12), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(232,36,44,0.12), transparent 55%),
+    var(--bg-0);
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.fremder::before {
+  content: 'PODCAST ERRADO';
+  position: absolute;
+  top: 60px; right: -40px;
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(80px, 14vw, 220px);
+  color: rgba(0,212,170,0.04);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: rotate(-5deg);
+}
+
+.fremder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 1000px) { .fremder-grid { grid-template-columns: 1fr; } }
+
+.fremder-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(0,212,170,0.1);
+  border: 1px solid rgba(0,212,170,0.3);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #00D4AA;
+  margin-bottom: 24px;
+}
+.fremder-kicker::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #00D4AA;
+  box-shadow: 0 0 10px #00D4AA;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.fremder h3 {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(42px, 5.5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  margin-bottom: 24px;
+}
+.fremder h3 em { font-weight: 900; color: #00D4AA; font-style: italic; }
+
+.fremder-body {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-1);
+  font-weight: 300;
+  margin-bottom: 40px;
+  max-width: 520px;
+}
+.fremder-body strong { color: var(--text-0); font-weight: 600; }
+
+.fremder-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.fremder-stats > div {
+  display: flex; flex-direction: column;
+}
+.fremder-stats b {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+}
+.fremder-stats b.green { color: #00D4AA; }
+.fremder-stats span {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  color: var(--text-2);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.fremder-mockup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+.fremder-mockup .phone { width: 260px; height: 540px; }
+.fremder-mockup .phone.collab-badge::after {
+  content: 'COLLAB · YAS × CA × NESCAFÉ';
+  position: absolute;
+  top: -16px; left: 50%;
+  transform: translateX(-50%);
+  background: #00D4AA;
+  color: #000;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 0 24px rgba(0,212,170,0.4);
+}
+
+/* ============================================================
+   SECTION: ESTIMATED vs REAL
+   ============================================================ */
+.vs-section {
+  background: linear-gradient(180deg, var(--bg-0) 0%, #1a0e0a 100%);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+.vs-head {
+  max-width: 900px;
+  margin-bottom: 80px;
+}
+.vs-compare {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.vs-metric-label {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+}
+.vs-metric-label small {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.vs-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.vs-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+  position: relative;
+}
+.vs-row .barwrap {
+  flex: 1;
+  height: 100%;
+  background: rgba(244,237,228,0.04);
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.vs-row .bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  border-radius: 10px;
+  width: 0;
+  transition: width 1.6s var(--ease-out);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+.vs-row.est .bar {
+  background: linear-gradient(90deg, rgba(244,237,228,0.15), rgba(244,237,228,0.08));
+  border: 1px solid var(--border-strong);
+}
+.vs-row.real .bar {
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+  box-shadow: 0 0 40px rgba(232,36,44,0.3);
+}
+.vs-row .bar .val {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-size: 24px;
+  color: #fff;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+.vs-row .bar .val.inside {
+  /* For real bar - value inside */
+}
+.vs-row.est .bar .val { color: var(--text-1); }
+.vs-row .tag {
+  width: 70px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.vs-row.real .tag { color: var(--accent); }
+
+.vs-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(245,184,0,0.12);
+  border: 1px solid rgba(245,184,0,0.3);
+  border-radius: 999px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--accent-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.vs-delta.down {
+  background: rgba(0,212,170,0.12);
+  border-color: rgba(0,212,170,0.3);
+  color: #00D4AA;
+}
+
+.vs-note {
+  margin-top: 40px;
+  padding: 28px 32px;
+  border-left: 3px solid var(--accent);
+  background: rgba(244,237,228,0.02);
+  border-radius: 0 12px 12px 0;
+  color: var(--text-1);
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 300;
+}
+.vs-note strong { color: var(--text-0); font-weight: 600; }
+
+/* ============================================================
+   SECTION: INSIGHTS
+   ============================================================ */
+.insights {
+  background: var(--bg-0);
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.insights::before {
+  content: 'APRENDIZADOS';
+  position: absolute;
+  bottom: -40px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(100px, 18vw, 280px);
+  color: rgba(232,36,44,0.03);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  position: relative;
+}
+@media (max-width: 1000px) { .insights-grid { grid-template-columns: 1fr; } }
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.insight-item {
+  padding: 32px 32px;
+  border-left: 2px solid var(--border);
+  position: relative;
+  transition: border-color 0.4s ease, padding-left 0.4s var(--ease);
+  cursor: pointer;
+}
+.insight-item:hover {
+  border-left-color: var(--accent);
+  padding-left: 36px;
+}
+.insight-item h4 {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--text-0);
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+.insight-item h4 em {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 700;
+}
+.insight-item p {
+  color: var(--text-1);
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.insight-item p strong { color: var(--text-0); font-weight: 600; }
+.insight-item .who {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.insight-item .who .av {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-3);
+  border: 1px solid var(--border-strong);
+}
+.insight-item .who .av img { width: 100%; height: 100%; object-fit: cover; }
+.insight-item .who span {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.takeaway-card {
+  position: sticky;
+  top: 120px;
+  background:
+    radial-gradient(ellipse at top right, rgba(232,36,44,0.2), transparent 60%),
+    linear-gradient(180deg, #1a0e0a, #0a0806);
+  border: 1px solid rgba(232,36,44,0.3);
+  border-radius: 24px;
+  padding: 48px 40px;
+}
+.takeaway-card .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.takeaway-card .kicker::before {
+  content: '⚡';
+  font-size: 16px;
+}
+.takeaway-card h3 {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-0);
+  margin-bottom: 20px;
+}
+.takeaway-card h3 em {
+  font-style: italic;
+  font-weight: 900;
+  color: var(--accent);
+}
+.takeaway-card p {
+  font-size: 15px;
+  color: var(--text-1);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+.takeaway-card p strong { color: var(--text-0); font-weight: 600; }
+
+.takeaway-mantra {
+  padding: 18px 20px;
+  background: rgba(10,8,6,0.6);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--accent-gold);
+  font-weight: 400;
+}
+.takeaway-mantra::before {
+  content: '"';
+  color: var(--accent);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 0;
+  vertical-align: -14px;
+  margin-right: 6px;
+}
+
+/* ============================================================
+   SECTION: BENCHMARKS (reference)
+   ============================================================ */
+.benchmarks {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+}
+.benchmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) { .benchmarks-grid { grid-template-columns: 1fr; } }
+
+.bench-card {
+  background: rgba(244,237,228,0.03);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+.bench-card h4 {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bench-card h4 b {
+  font-family: var(--f-serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-0);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.bench-table {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 0;
+  font-family: var(--f-mono);
+  font-size: 13px;
+}
+.bench-table div:nth-child(odd) {
+  color: var(--text-2);
+}
+.bench-table div:nth-child(even) {
+  text-align: right;
+  color: var(--text-0);
+  font-weight: 500;
+}
+.bench-table-source {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ============================================================
+   FOOTER / CLOSING
+   ============================================================ */
+.closing {
+  background:
+    radial-gradient(ellipse at center, rgba(232,36,44,0.18), transparent 70%),
+    #0A0806;
+  border-top: 1px solid var(--border);
+  padding: 160px 48px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.closing::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.closing-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.closing h2 {
+  font-family: var(--f-serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(52px, 8vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text-0);
+  margin-bottom: 32px;
+}
+.closing h2 em {
+  font-weight: 900;
+  color: var(--accent);
+  font-style: italic;
+}
+.closing p {
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-2);
+  font-weight: 300;
+}
+.closing .sig {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(244,237,228,0.02);
+}
+.closing .sig .name {
+  font-family: var(--f-serif);
+  font-weight: 900;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--text-0);
+  letter-spacing: -0.02em;
+}
+.closing .sig .label {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.closing-meta {
+  margin-top: 48px;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  flex-wrap: wrap;
+}
+.closing-meta span { display: flex; align-items: center; gap: 6px; }
+.closing-meta b { color: var(--text-1); font-weight: 400; }
+
+/* ============================================================
+   SIDE NAV (floating anchor chips)
+   ============================================================ */
+.sidenav {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(10,8,6,0.5);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.sidenav.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sidenav a {
+  display: block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  position: relative;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.sidenav a:hover { background: var(--accent-gold); transform: scale(1.3); }
+.sidenav a.active { background: var(--accent); box-shadow: 0 0 12px rgba(232,36,44,0.6); }
+.sidenav a::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 22px; top: 50%;
+  transform: translateY(-50%) translateX(-8px);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-0);
+  background: rgba(10,8,6,0.9);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.sidenav a:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 900px) {
+  .sidenav { display: none; }
+  .hide-mobile { display: none !important; }
+  .wrap, .wrap-narrow { padding: 80px 24px; }
+  .hero { padding: 120px 24px 60px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-art { max-width: 400px; margin: 0 auto; }
+  .concept-grid, .bignums-head, .format-layout, .fremder-grid, .insights-grid {
+    grid-template-columns: 1fr !important;
+    gap: 40px;
+  }
+  .stat-grid { grid-template-columns: 1fr; }
+  .stat-card.hero-stat { grid-column: auto; grid-row: auto; min-height: auto; }
+  .vs-compare { grid-template-columns: 1fr; gap: 12px; }
+  .vs-row { height: 44px; }
+  .vs-row .bar .val { font-size: 16px; }
+  [class^="vs-"] + div[style*="margin-left"] { margin-left: 0 !important; }
+  .squad-grid { grid-template-columns: 1fr; }
+  .cluster-grid { grid-template-columns: 1fr 1fr; }
+  .benchmarks-grid { grid-template-columns: 1fr; }
+  .takeaway-card { position: relative; top: 0; }
+  .hero h1 { font-size: 72px; }
+  .section-title { font-size: 40px; }
+  .status-bar { padding: 10px 16px; font-size: 9.5px; }
+  .status-bar .meta { gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-line" id="progress"></div>
+
+<!-- Side nav with anchors -->
+<nav class="sidenav" id="sidenav">
+  <a href="#bignums" data-label="Big Numbers" data-target="bignums"></a>
+  <a href="#squad" data-label="Squad" data-target="squad"></a>
+  <a href="#formats" data-label="Formatos" data-target="formats"></a>
+  <a href="#clusters" data-label="Clusters" data-target="clusters"></a>
+  <a href="#fremder" data-label="Ca Fremder" data-target="fremder"></a>
+  <a href="#vs" data-label="Estimado × Real" data-target="vs"></a>
+  <a href="#insights" data-label="Insights" data-target="insights"></a>
+</nav>
+
+<div class="status-bar">
+  <div class="brand">
+    <span class="dot"></span>
+    <span>PUBLINATION × NESCAFÉ</span>
+  </div>
+  <div class="meta">
+    <span>RELATÓRIO <b>Jan 2026</b></span>
+    <span>CAMPANHA <b>Pró-Energy · Pré-Tudo</b></span>
+    <span class="hide-mobile">STATUS <b style="color: var(--accent-gold);">ATIVA</b></span>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="dot-red"></span>
+        <span>Case Report · Influencer Marketing · Nestlé</span>
+      </div>
+      <h1>
+        <span class="accent">Pré</span>-Tudo.
+        <span class="line2">O momento antes do momento.</span>
+      </h1>
+      <p class="hero-lead">
+        Nescafé Pró-Energy marcou um dos maiores movimentos de comunicação da Nestlé em 2025. Muito além de números, esta campanha inaugurou um <strong>novo território cultural</strong> para a marca — do pré-treino ao pré-reunião, do pré-aula ao pré-trabalho.
+      </p>
+      <div class="hero-teaser">
+        <div class="tmetric"><b>93M+</b><span>Visualizações</span></div>
+        <div class="tmetric"><b>53M</b><span>Contas Alcançadas</span></div>
+        <div class="tmetric"><b>+867%</b><span>Tx. Alcance vs Mercado</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-art-circle"></div>
+      <svg class="steam" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stm" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#F5B800" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#F5B800" stop-opacity="0.3"/>
+            <stop offset="1" stop-color="#F5B800" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 160 280 C 150 240, 180 220, 170 180 C 160 140, 180 110, 175 70" stroke="url(#stm)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6">
+          <animate attributeName="d" dur="5s" repeatCount="indefinite"
+            values="M 160 280 C 150 240, 180 220, 170 180 C 160 140, 180 110, 175 70;
+                    M 160 280 C 170 240, 155 220, 165 180 C 175 140, 155 110, 170 70;
+                    M 160 280 C 150 240, 180 220, 170 180 C 160 140, 180 110, 175 70"/>
+        </path>
+        <path d="M 220 280 C 230 240, 205 220, 215 180 C 225 140, 210 110, 215 70" stroke="url(#stm)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5">
+          <animate attributeName="d" dur="6s" repeatCount="indefinite"
+            values="M 220 280 C 230 240, 205 220, 215 180 C 225 140, 210 110, 215 70;
+                    M 220 280 C 210 240, 235 220, 220 180 C 205 140, 235 110, 215 70;
+                    M 220 280 C 230 240, 205 220, 215 180 C 225 140, 210 110, 215 70"/>
+        </path>
+      </svg>
+      <div class="mug">
+        <span class="big">93M</span>
+        <span class="sml">Views — Jan 2025 / Jan 2026</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-cue">
+    <span>Role</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: O CONCEITO
+     ============================================================ -->
+<section class="concept">
+  <div class="wrap">
+    <div class="concept-grid">
+      <div>
+        <div class="section-label reveal">O Conceito</div>
+        <h2 class="section-title reveal delay-1">Um novo território cultural pra Nescafé: <em>o Pré-Tudo</em>.</h2>
+        <p class="section-lead reveal delay-2">
+          Do pré-treino ao pré-reunião, do pré-aula ao pré-trabalho — a ideia foi posicionar o produto como <strong>aliado dos momentos que antecedem conquistas reais</strong>, transformando um simples hábito em ritual de performance e confiança.
+        </p>
+        <p class="section-lead reveal delay-3" style="margin-bottom: 0;">
+          Para sustentar esse território, reunimos um <strong>squad plural</strong> de influenciadores, capaz de traduzir a proposta em diferentes linguagens, momentos de consumo e públicos. O resultado? Uma campanha grandiosa em alcance e, ao mesmo tempo, profunda em conexão.
+        </p>
+      </div>
+      <div>
+        <div class="concept-words">
+          <span class="reveal delay-1"><em>Pré</em>-treino</span>
+          <span class="reveal delay-2"><em>Pré</em>-estudo</span>
+          <span class="reveal delay-3"><em>Pré</em>-trabalho</span>
+          <span class="spark reveal delay-4"><em>Pré</em>-tudo.</span>
+        </div>
+        <div class="squad-teaser reveal delay-5">
+          <div class="av"><img src="assets/image11.png" alt="Bianca"/></div>
+          <div class="av"><img src="assets/image10.jpg" alt="Cela"/></div>
+          <div class="av"><img src="assets/image5.jpg" alt="Yas Yassine"/></div>
+          <div class="av"><img src="assets/image6.jpg" alt="Ca Fremder"/></div>
+          <div class="av"><img src="assets/image7.jpg" alt="Láctea meu fii"/></div>
+          <div class="av"><img src="assets/image8.jpg" alt="Luh Claro"/></div>
+          <div class="av"><img src="assets/image9.jpg" alt="O Corpo de Pai"/></div>
+          <div class="av"><img src="assets/image12.jpg" alt="O Crítico que ninguém pediu"/></div>
+          <div class="av"><img src="assets/image13.jpg" alt="Bguilobo"/></div>
+          <div class="av"><img src="assets/image14.jpg" alt="Arthurito Faria Lima"/></div>
+          <div class="av"><img src="assets/image15.jpg" alt="Fefe"/></div>
+          <div class="av"><img src="assets/image22.jpg" alt="Kaire Jorge"/></div>
+          <div class="squad-teaser-label">
+            <b>11 INFLUENCIADORES</b> · 109 ENTREGAS · 4 FORMATOS
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: BIG NUMBERS
+     ============================================================ -->
+<section class="bignums" id="bignums">
+  <div class="wrap">
+    <div class="bignums-head">
+      <div>
+        <div class="section-label reveal">Big Numbers</div>
+        <h2 class="section-title reveal delay-1">Uma campanha <em>grandiosa</em> em escala.<br/>Profunda em conexão.</h2>
+        <p class="section-lead reveal delay-2" style="margin-bottom: 0;">
+          +93M visualizações vindas de +53M contas alcançadas que geraram +852K interações. Alcance <strong>867% acima da média de mercado</strong>.
+        </p>
+      </div>
+      <div style="display: flex; justify-content: flex-end; align-items: end;">
+        <div class="toggle-scope reveal delay-3" id="scopeToggle">
+          <button class="active" data-scope="total">Total (c/ mídia)</button>
+          <button data-scope="org">Orgânico</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+      <!-- HERO METRIC -->
+      <div class="stat-card hero-stat reveal">
+        <div>
+          <div class="stat-label">Visualizações totais</div>
+          <div class="stat-num"
+               data-counter data-target="93332336" data-scope-total="93332336" data-scope-org="15150778">0</div>
+          <div class="stat-sublabel" id="heroSub">
+            Acumulado total — campanha + oportunidade
+          </div>
+        </div>
+        <div class="stat-context">
+          <div><span>Campanha Pró-Energy</span><b id="c1">90,8M</b></div>
+          <div><span>Oportunidade · Ca Fremder</span><b id="c2">2,4M</b></div>
+          <div><span>Earned Media Value</span><b id="c3">R$ 84,2K</b></div>
+        </div>
+      </div>
+
+      <!-- Alcance -->
+      <div class="stat-card reveal delay-1">
+        <div class="stat-num"
+             data-counter data-target="53684084" data-scope-total="53684084" data-scope-org="9565884">0</div>
+        <div class="stat-label">Contas Alcançadas</div>
+        <div class="benchmark-bar" style="margin-top: 20px;">
+          <div class="fill" data-fill="100"></div>
+          <div class="mkt" style="left: 10.3%;"></div>
+        </div>
+        <div class="benchmark-legend">
+          <span>Mercado 5,5%</span>
+          <span style="color: var(--accent-gold);">Nescafé <b id="alc-tx">53,23%</b></span>
+        </div>
+      </div>
+
+      <!-- Engajamento -->
+      <div class="stat-card reveal delay-2">
+        <div class="stat-num"
+             data-counter data-target="852919" data-scope-total="852919" data-scope-org="562439">0</div>
+        <div class="stat-label">Engajamentos</div>
+        <div class="stat-sublabel">sendo <b id="shr" style="color: var(--text-0); font-weight: 500;">36.636</b> compartilhamentos</div>
+      </div>
+
+      <!-- Tx Alcance -->
+      <div class="stat-card reveal delay-3">
+        <div class="stat-num"
+             data-counter data-target="53.23" data-decimals="2" data-suffix="%"
+             data-scope-total="53.23" data-scope-org="6.56">0%</div>
+        <div class="stat-label">Taxa de Alcance</div>
+        <span class="stat-badge" id="bad-alcance">↑ +867% vs média mercado</span>
+      </div>
+
+      <!-- Tx Engajamento -->
+      <div class="stat-card reveal delay-4">
+        <div class="stat-num"
+             data-counter data-target="1.59" data-decimals="2" data-suffix="%"
+             data-scope-total="1.59" data-scope-org="5.88">0%</div>
+        <div class="stat-label">Taxa de Engajamento</div>
+        <span class="stat-badge neg" id="bad-eng">Mídia contida · impulsionamento</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: SQUAD (INTERACTIVE)
+     ============================================================ -->
+<section class="squad" id="squad">
+  <div class="wrap">
+    <div class="section-label reveal">O Squad</div>
+    <h2 class="section-title reveal delay-1">11 vozes. <em>6 territórios.</em><br/>Uma narrativa só.</h2>
+    <p class="section-lead reveal delay-2">
+      Cada influenciador foi escolhido pra traduzir o Pré-Tudo numa linguagem específica — do humor da Cela ao pré-aula da Bguilobo, da autoridade cultural da Bianca ao timing certeiro da Ca Fremder. <strong>Filtre por cluster pra explorar.</strong>
+    </p>
+
+    <div class="filter-bar reveal delay-3" id="filterBar">
+      <button class="filter-chip active" data-filter="all">Todos <span class="count">11</span></button>
+      <button class="filter-chip" data-filter="big">Big Name <span class="count">1</span></button>
+      <button class="filter-chip" data-filter="tudo">Pré-Tudo <span class="count">5</span></button>
+      <button class="filter-chip" data-filter="treino">Pré-Treino <span class="count">2</span></button>
+      <button class="filter-chip" data-filter="estudo">Pré-Estudo <span class="count">1</span></button>
+      <button class="filter-chip" data-filter="trabalho">Pré-Trabalho <span class="count">2</span></button>
+      <button class="filter-chip" data-filter="opo">Oportunidade <span class="count">2</span></button>
+    </div>
+
+    <div class="squad-grid" id="squadGrid">
+      <!-- BIANCA — big name -->
+      <div class="influ-card featured reveal" data-cluster="big tudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image11.png" alt="Bianca"/></div>
+          <div class="influ-id">
+            <div class="handle">@bianca</div>
+            <div class="followers">19,3M seguidores</div>
+          </div>
+          <span class="influ-cluster c-big">Big Name · Pré-Tudo</span>
+        </div>
+        <div class="influ-highlight">
+          A grande voz da campanha — trouxe autoridade cultural e gerou <b>conversas reais</b>. 3 formatos, +1,9M views orgânicas, destaque em TikTok 100% orgânico.
+        </div>
+        <div class="influ-metrics">
+          <div><b>+1,9M</b><span>Views orgânicas</span></div>
+          <div><b>+815K</b><span>Alcance em Stories</span></div>
+          <div><b>#1</b><span>Tx. Alcance</span></div>
+          <div><b>#1</b><span>Tx. Eng. Stories</span></div>
+        </div>
+      </div>
+
+      <!-- CELA — Pré-Treino -->
+      <div class="influ-card reveal delay-1" data-cluster="treino">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image10.jpg" alt="Cela"/></div>
+          <div class="influ-id">
+            <div class="handle">@cela</div>
+            <div class="followers">5M seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-treino">Pré-Treino</span>
+        <div class="influ-highlight">
+          Melhor performance em Reels — trend + humor característico. <b>+1,6M views</b> (54% do formato), 3,2K compartilhamentos.
+        </div>
+        <div class="influ-metrics">
+          <div><b>146K</b><span>Engajamentos TikTok</span></div>
+          <div><b>+326%</b><span>Alcance vs mercado</span></div>
+        </div>
+      </div>
+
+      <!-- BGUILOBO — Pré-Estudo -->
+      <div class="influ-card reveal delay-2" data-cluster="estudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image13.jpg" alt="Bguilobo"/></div>
+          <div class="influ-id">
+            <div class="handle">@bguilobo</div>
+            <div class="followers">229K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-estudo">Pré-Estudo</span>
+        <div class="influ-highlight">
+          Superioridade explicada pelo <b>fit editorial com nicho universitário</b>. Série semanal + dica natural = +37M views e 4 das 5 maiores taxas de alcance em Stories.
+        </div>
+        <div class="influ-metrics">
+          <div><b>37,4M</b><span>Views</span></div>
+          <div><b>47,97%</b><span>Tx. Alcance TikTok</span></div>
+        </div>
+      </div>
+
+      <!-- LACTEAMEUFII — Pré-Tudo -->
+      <div class="influ-card reveal delay-3" data-cluster="tudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image7.jpg" alt="Láctea"/></div>
+          <div class="influ-id">
+            <div class="handle">@lacteameufii</div>
+            <div class="followers">4,2M seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-tudo">Pré-Tudo</span>
+        <div class="influ-highlight">
+          Conteúdo humorístico com o 2º maior volume de views em Reels. <b>+22,4K interações</b>, 1,6K compartilhamentos.
+        </div>
+        <div class="influ-metrics">
+          <div><b>560K</b><span>Views Reels</span></div>
+          <div><b>7,34%</b><span>Tx. Alcance</span></div>
+        </div>
+      </div>
+
+      <!-- FEFE — Pré-Tudo -->
+      <div class="influ-card reveal" data-cluster="tudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image15.jpg" alt="Fefe"/></div>
+          <div class="influ-id">
+            <div class="handle">@fefe</div>
+            <div class="followers">6,7M seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-tudo">Pré-Tudo</span>
+        <div class="influ-highlight">
+          Compondo o cluster Pré-Tudo com alcance massivo.
+        </div>
+        <div class="influ-metrics">
+          <div><b>266K</b><span>Impactos conquistados</span></div>
+          <div><b>—</b><span>Em produção</span></div>
+        </div>
+      </div>
+
+      <!-- OCRITICOQUE — Pré-Tudo -->
+      <div class="influ-card reveal delay-1" data-cluster="tudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image12.jpg" alt="O Crítico"/></div>
+          <div class="influ-id">
+            <div class="handle">@ocriticoquenin...</div>
+            <div class="followers">1M seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-tudo">Pré-Tudo</span>
+        <div class="influ-highlight">
+          Mesmo sem impulsionamento, manteve <b>excelente performance</b> — 4º maior volume de engajamento no TikTok.
+        </div>
+        <div class="influ-metrics">
+          <div><b>151K</b><span>Impactos</span></div>
+          <div><b>69%</b><span>vs estimado</span></div>
+        </div>
+      </div>
+
+      <!-- LUHCLARO — Pré-Tudo -->
+      <div class="influ-card reveal delay-2" data-cluster="tudo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image8.jpg" alt="Lu Claro"/></div>
+          <div class="influ-id">
+            <div class="handle">@luhclaro</div>
+            <div class="followers">252K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-tudo">Pré-Tudo</span>
+        <div class="influ-highlight">
+          TikTok bonificado contribuiu para o EMV adicional de <b>R$ 84,2K</b>.
+        </div>
+        <div class="influ-metrics">
+          <div><b>216K</b><span>Impactos</span></div>
+          <div><b>45%</b><span>vs estimado</span></div>
+        </div>
+      </div>
+
+      <!-- KAIREJORGE — Pré-Treino -->
+      <div class="influ-card reveal delay-3" data-cluster="treino">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image22.jpg" alt="Kaire"/></div>
+          <div class="influ-id">
+            <div class="handle">@kairejorge</div>
+            <div class="followers">145K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-treino">Pré-Treino</span>
+        <div class="influ-highlight">
+          Destaque do formato <b>Feed</b> — +106K impactos e Tx. Alcance <b>+289% vs mercado</b> em carrossel pós-treino.
+        </div>
+        <div class="influ-metrics">
+          <div><b>26,87%</b><span>Tx. Alcance Feed</span></div>
+          <div><b>305%</b><span>vs estimado</span></div>
+        </div>
+      </div>
+
+      <!-- ARTHURITO — Pré-Trabalho -->
+      <div class="influ-card reveal" data-cluster="trabalho">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image14.jpg" alt="Arthurito"/></div>
+          <div class="influ-id">
+            <div class="handle">@arthurito.farialima</div>
+            <div class="followers">229K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-trabalho">Pré-Trabalho</span>
+        <div class="influ-highlight">
+          Energia + equilíbrio mental pro foco diário. Audiência premium em <b>rotina intensa</b> de trabalho.
+        </div>
+        <div class="influ-metrics">
+          <div><b>69,7K</b><span>Views Feed</span></div>
+          <div><b>118%</b><span>vs estimado</span></div>
+        </div>
+      </div>
+
+      <!-- OCORPODEPAI — Pré-Trabalho -->
+      <div class="influ-card reveal delay-1" data-cluster="trabalho">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image9.jpg" alt="O Corpo de Pai"/></div>
+          <div class="influ-id">
+            <div class="handle">@ocorpodepai</div>
+            <div class="followers">54,7K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-trabalho">Pré-Trabalho</span>
+        <div class="influ-highlight">
+          Entregou <b>124% dos impactos estimados</b> — audiência engajada com o ritmo dia-a-dia.
+        </div>
+        <div class="influ-metrics">
+          <div><b>53,7K</b><span>Impactos</span></div>
+          <div><b>124%</b><span>vs estimado</span></div>
+        </div>
+      </div>
+
+      <!-- CA FREMDER — Oportunidade -->
+      <div class="influ-card reveal delay-2" data-cluster="opo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image6.jpg" alt="Ca Fremder"/></div>
+          <div class="influ-id">
+            <div class="handle">@cafremder</div>
+            <div class="followers">503K seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-opo">Oportunidade · Podcast Errado</span>
+        <div class="influ-highlight">
+          Epicentro do momento viral. Tx. Alcance <b>+3.513% acima do mercado</b> em Stories bonificadas.
+        </div>
+        <div class="influ-metrics">
+          <div><b>+262K</b><span>Alcance Stories</span></div>
+          <div><b>4.299</b><span>Interações</span></div>
+        </div>
+      </div>
+
+      <!-- YAS YASSINE — Oportunidade -->
+      <div class="influ-card reveal delay-3" data-cluster="opo">
+        <div class="influ-head">
+          <div class="influ-avatar"><img src="assets/image5.jpg" alt="Yas Yassine"/></div>
+          <div class="influ-id">
+            <div class="handle">@yasyassine</div>
+            <div class="followers">1,8M seguidores</div>
+          </div>
+        </div>
+        <span class="influ-cluster c-opo">Oportunidade · Podcast Certo</span>
+        <div class="influ-highlight">
+          A apresentadora do "podcast certo". Repost em TikTok gerou <b>+745K views</b> com Tx. Alcance +341% vs mercado.
+        </div>
+        <div class="influ-metrics">
+          <div><b>745K</b><span>Views TikTok</span></div>
+          <div><b>26,51%</b><span>Tx. Alcance</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: PERFORMANCE POR FORMATO
+     ============================================================ -->
+<section class="formats" id="formats">
+  <div class="wrap">
+    <div class="section-label reveal">Performance por Formato</div>
+    <h2 class="section-title reveal delay-1">Cada formato, <em>uma missão.</em></h2>
+    <p class="section-lead reveal delay-2">
+      Mesma estratégia, quatro frentes — cada formato com papel próprio no funil. Navegue pelos formatos e veja como cada um performou versus o benchmark de mercado.
+    </p>
+
+    <div class="format-tabs reveal delay-3" id="formatTabs">
+      <button class="format-tab active" data-tab="reels">Reels<span class="n">19</span></button>
+      <button class="format-tab" data-tab="feed">Feed<span class="n">03</span></button>
+      <button class="format-tab" data-tab="stories">Stories<span class="n">73</span></button>
+      <button class="format-tab" data-tab="tiktok">TikTok<span class="n">14</span></button>
+    </div>
+
+    <!-- REELS -->
+    <div class="format-panel active" data-panel="reels">
+      <div class="format-layout">
+        <div>
+          <h3 class="format-headline">O motor de branding. <em>Storytelling</em> que gera conversa.</h3>
+          <p class="format-body">
+            Mesmo representando apenas <strong>17% das publicações</strong>, Reels concentrou +5,8M reproduções e +221K interações — superando o benchmark em ambas as taxas. Prova da importância do formato para a estratégia de lançamento focada em awareness.
+          </p>
+          <div class="format-stats">
+            <div class="fstat"><b>5,8M</b><span>Views</span></div>
+            <div class="fstat"><b>3,9M</b><span>Alcance</span></div>
+            <div class="fstat"><b>221K</b><span>Engajamentos</span></div>
+            <div class="fstat"><b class="red">12,06%</b><span>Tx. Alcance <br/><em style="color:var(--text-3)">+119% mercado</em></span></div>
+            <div class="fstat"><b class="gold">5,63%</b><span>Tx. Engaj. <br/><em style="color:var(--text-3)">+22% mercado</em></span></div>
+            <div class="fstat"><b>7.929</b><span>Compartilhamentos</span></div>
+          </div>
+
+          <div class="destaque-head">
+            <span class="label">Sentimentação · 2.045 comentários analisados</span>
+            <span class="line"></span>
+          </div>
+          <div class="sentiment-bar">
+            <div class="sent-pos" style="flex: 42.2;">42,2% Positivo</div>
+            <div class="sent-neu" style="flex: 57.1;">57,1% Neutro</div>
+            <div class="sent-neg" style="flex: 0.7; min-width: 60px;">0,7%</div>
+          </div>
+          <div class="sentiment-legend">
+            <span>♥ Reações afetivas, "amo"</span>
+            <span>Marcações, dúvidas de preço</span>
+            <span>Preço/disponibilidade</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="destaque-head">
+            <span class="label">★ Destaques</span>
+            <span class="line"></span>
+          </div>
+          <div class="mockups">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@cela</span>
+              <span class="phone-fmtbadge">Reel</span>
+              <div class="phone-content">
+                <img src="assets/image47.jpg" alt="Cela reel"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image10.jpg"/></div>
+                  <div class="h">@cela · collab @nescafebr</div>
+                </div>
+                <div class="kpi">
+                  <span><b>1,6M</b> views</span>
+                  <span><b>3,2K</b> compart.</span>
+                  <span><b>23,47%</b> tx. alc.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@bianca · Big Name</span>
+              <span class="phone-fmtbadge">Reel</span>
+              <div class="phone-content">
+                <img src="assets/image38.jpg" alt="Bianca reel"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image11.png"/></div>
+                  <div class="h">@bianca</div>
+                </div>
+                <div class="kpi">
+                  <span><b>957K</b> views</span>
+                  <span><b>+167%</b> vs Ypê (166K)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEED -->
+    <div class="format-panel" data-panel="feed">
+      <div class="format-layout">
+        <div>
+          <h3 class="format-headline">Onde o produto <em>entra na rotina</em> de verdade.</h3>
+          <p class="format-body">
+            3 publicações de alta qualidade, com o Kaire Jorge liderando em alcance e engajamento. O Feed foi o lugar de posicionar o Pro-Energy como <strong>parte orgânica do dia-a-dia</strong> — recuperação, foco, produtividade.
+          </p>
+          <div class="format-stats">
+            <div class="fstat"><b>254K</b><span>Views</span></div>
+            <div class="fstat"><b>78K</b><span>Alcance</span></div>
+            <div class="fstat"><b>6.596</b><span>Engajamentos</span></div>
+            <div class="fstat"><b class="red">16,21%</b><span>Tx. Alcance <br/><em style="color:var(--text-3)">+194% mercado</em></span></div>
+            <div class="fstat"><b class="gold">8,44%</b><span>Tx. Engaj. <br/><em style="color:var(--text-3)">+83% mercado</em></span></div>
+            <div class="fstat"><b>144</b><span>Compartilhamentos</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="destaque-head">
+            <span class="label">★ Destaques</span>
+            <span class="line"></span>
+          </div>
+          <div class="mockups">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@kairejorge</span>
+              <span class="phone-fmtbadge">Feed</span>
+              <div class="phone-content">
+                <img src="assets/image50.png" alt="Kaire feed"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image22.jpg"/></div>
+                  <div class="h">@kairejorge · pós-treino</div>
+                </div>
+                <div class="kpi">
+                  <span><b>106K</b> views</span>
+                  <span><b>26,87%</b> tx. alc.</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@arthurito.farialima</span>
+              <span class="phone-fmtbadge">Feed</span>
+              <div class="phone-content">
+                <img src="assets/image54.png" alt="Arthurito"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image14.jpg"/></div>
+                  <div class="h">@arthurito.farialima · pré-trabalho</div>
+                </div>
+                <div class="kpi">
+                  <span><b>69,7K</b> views</span>
+                  <span><b>9,11%</b> tx. alc.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORIES -->
+    <div class="format-panel" data-panel="stories">
+      <div class="format-layout">
+        <div>
+          <h3 class="format-headline">Volume + <em>retenção</em>. O trabalho de base.</h3>
+          <p class="format-body">
+            73 telas (mais 2 bonificadas da Bianca e Arthurito, somando <strong>+291K contas sem custo</strong>). Taxa de retenção em 104,35% — público voltou pra ver de novo. EMV de R$ 82,6K em mídia equivalente.
+          </p>
+          <div class="format-stats">
+            <div class="fstat"><b>5,4M</b><span>Views</span></div>
+            <div class="fstat"><b>2,8M</b><span>Alcance</span></div>
+            <div class="fstat"><b>42.617</b><span>Engajamentos</span></div>
+            <div class="fstat"><b class="red">3,34%</b><span>Tx. Alcance <br/><em style="color:var(--text-3)">+178% mercado</em></span></div>
+            <div class="fstat"><b class="gold">1,51%</b><span>Tx. Engaj. <br/><em style="color:var(--text-3)">+115% mercado</em></span></div>
+            <div class="fstat"><b>R$ 82,6K</b><span>EMV (Earned Media)</span></div>
+          </div>
+
+          <div class="destaque-head">
+            <span class="label">Highlights</span>
+            <span class="line"></span>
+          </div>
+          <p class="format-body" style="margin-bottom: 0;">
+            💥 <strong>@bianca</strong> — 815K contas alcançadas em 6 publicações. Tela bonificada de 29/07 sozinha gerou +287K.<br/>
+            📊 <strong>@cela</strong> — +1,1M contas alcançadas, +18,4K interações.<br/>
+            📈 <strong>@bguilobo</strong> — 4 das 5 maiores taxas de alcance do formato.
+          </p>
+        </div>
+
+        <div>
+          <div class="destaque-head">
+            <span class="label">★ Story Destaque</span>
+            <span class="line"></span>
+          </div>
+          <div class="mockups">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@bianca · 29/07 bonificada</span>
+              <span class="phone-fmtbadge">Story</span>
+              <div class="phone-content">
+                <img src="assets/image82.png" alt="Bianca story"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image11.png"/></div>
+                  <div class="h">@bianca · big name</div>
+                </div>
+                <div class="kpi">
+                  <span><b>+287K</b> alcance</span>
+                  <span>tela bonificada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIKTOK -->
+    <div class="format-panel" data-panel="tiktok">
+      <div class="format-layout">
+        <div>
+          <h3 class="format-headline">O <em>motor de escala</em>. Onde a cultura vive.</h3>
+          <p class="format-body">
+            Único formato com mídia — <strong>responsável por 87% das views totais</strong>. 6 das 14 publicações impulsionadas. Taxa de alcance +6.313% acima do mercado. Mas o mais interessante: @bianca e @ocriticoque, <strong>sem mídia</strong>, ficaram entre os 4 maiores volumes de engajamento.
+          </p>
+          <div class="format-stats">
+            <div class="fstat"><b>79,3M</b><span>Views</span></div>
+            <div class="fstat"><b>45,1M</b><span>Alcance</span></div>
+            <div class="fstat"><b>396.769</b><span>Engajamentos</span></div>
+            <div class="fstat"><b class="red">384,80%</b><span>Tx. Alcance <br/><em style="color:var(--text-3)">+6.313% mercado</em></span></div>
+            <div class="fstat"><b class="gold">0,88%</b><span>Tx. Engaj. <br/><em style="color:var(--text-3)">por impulsionamento</em></span></div>
+            <div class="fstat"><b>13.894</b><span>Compartilhamentos</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="destaque-head">
+            <span class="label">★ Destaques</span>
+            <span class="line"></span>
+          </div>
+          <div class="mockups">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@bguilobo · pré-estudo</span>
+              <span class="phone-fmtbadge">TikTok</span>
+              <div class="phone-content">
+                <img src="assets/image74.png" alt="Bguilobo"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image13.jpg"/></div>
+                  <div class="h">@bguilobo · série universitária</div>
+                </div>
+                <div class="kpi">
+                  <span><b>37,3M</b> views</span>
+                  <span><b>47,97%</b> tx. alc.</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <span class="phone-label">@bianca · 100% orgânico</span>
+              <span class="phone-fmtbadge">TikTok</span>
+              <div class="phone-content">
+                <img src="assets/image57.png" alt="Bianca tiktok"/>
+              </div>
+              <div class="phone-overlay">
+                <div class="user">
+                  <div class="dot"><img src="assets/image11.png"/></div>
+                  <div class="h">@bianca · sem mídia</div>
+                </div>
+                <div class="kpi">
+                  <span><b>483K</b> views</span>
+                  <span><b>46K</b> engaj.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: CLUSTERS
+     ============================================================ -->
+<section class="clusters" id="clusters">
+  <div class="wrap">
+    <div class="section-label reveal">Por Cluster</div>
+    <h2 class="section-title reveal delay-1">Quatro territórios. <em>Uma marca.</em></h2>
+    <p class="section-lead reveal delay-2">
+      Cada cluster do Pré-Tudo teve papel específico na construção narrativa — e entregou performance acima da média de mercado. A fragmentação por momento do dia ampliou relevância e precisão.
+    </p>
+
+    <div class="cluster-grid">
+
+      <div class="cluster-card c-tudo reveal">
+        <div class="kicker">Cluster</div>
+        <h3>Pré-<em>Tudo</em></h3>
+        <div class="meta">5 influenciadores · 32 entregas</div>
+        <div class="big-num">13,7M</div>
+        <div class="big-num-label">Views</div>
+        <div class="cluster-mini">
+          <div><b>9,2M</b><span>Alcance</span></div>
+          <div><b>205K</b><span>Engajamento</span></div>
+        </div>
+        <span class="cluster-perf">+101% Alcance vs mercado</span>
+      </div>
+
+      <div class="cluster-card c-treino reveal delay-1">
+        <div class="kicker">Cluster</div>
+        <h3>Pré-<em>Treino</em></h3>
+        <div class="meta">2 influenciadores · 25 entregas</div>
+        <div class="big-num">21,3M</div>
+        <div class="big-num-label">Views</div>
+        <div class="cluster-mini">
+          <div><b>13,3M</b><span>Alcance</span></div>
+          <div><b>303K</b><span>Engajamento</span></div>
+        </div>
+        <span class="cluster-perf">+220% Alcance vs mercado</span>
+      </div>
+
+      <div class="cluster-card c-estudo reveal delay-2">
+        <div class="kicker">Cluster</div>
+        <h3>Pré-<em>Estudo</em></h3>
+        <div class="meta">1 influenciador · 27 entregas</div>
+        <div class="big-num">53,4M</div>
+        <div class="big-num-label">Views</div>
+        <div class="cluster-mini">
+          <div><b>28,1M</b><span>Alcance</span></div>
+          <div><b>131K</b><span>Engajamento</span></div>
+        </div>
+        <span class="cluster-perf">+3.336% Alcance vs mercado</span>
+      </div>
+
+      <div class="cluster-card c-trabalho reveal delay-3">
+        <div class="kicker">Cluster</div>
+        <h3>Pré-<em>Trabalho</em></h3>
+        <div class="meta">2 influenciadores · 29 entregas</div>
+        <div class="big-num">2,4M</div>
+        <div class="big-num-label">Views</div>
+        <div class="cluster-mini">
+          <div><b>1,1M</b><span>Alcance</span></div>
+          <div><b>27,5K</b><span>Engajamento</span></div>
+        </div>
+        <span class="cluster-perf">Audiência premium foco</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: CA FREMDER (EXTRA OPORTUNIDADE)
+     ============================================================ -->
+<section class="fremder" id="fremder">
+  <div class="wrap">
+    <div class="fremder-grid">
+      <div>
+        <div class="fremder-kicker reveal">Extra · Campanha de Oportunidade</div>
+        <h3 class="reveal delay-1">A Ca foi pro <em>endereço errado</em>. A marca, não.</h3>
+        <p class="fremder-body reveal delay-2">
+          Quando a Ca Fremder virou meme por ir pro <strong>podcast errado</strong> (de novo), agimos rápido. Em 72h, um Reel collab com a Yas Yassine transformou o caos viral em punchline de marca — o Pro-Energy como solução pra quem anda sem foco.
+        </p>
+        <p class="fremder-body reveal delay-3">
+          Timing certeiro. <strong>+1,4M reproduções, +828K contas alcançadas, +108K interações</strong> — com mais de 10K compartilhamentos orgânicos. A melhor prova de que conteúdo certo, no momento certo, vale mais que planejamento rígido.
+        </p>
+
+        <div class="fremder-stats reveal delay-4">
+          <div><b class="green">2,4M</b><span>Views orgânicas</span></div>
+          <div><b class="green">1,7M</b><span>Alcance</span></div>
+          <div><b>+384%</b><span>Tx. Alcance vs mercado</span></div>
+          <div><b>+135%</b><span>Tx. Engajamento vs mercado</span></div>
+        </div>
+      </div>
+
+      <div class="fremder-mockup reveal delay-2">
+        <div class="phone collab-badge" style="margin-top: 24px;">
+          <div class="phone-notch"></div>
+          <span class="phone-label">@cafremder × @yasyassine</span>
+          <span class="phone-fmtbadge" style="background: #00D4AA; box-shadow: 0 0 16px rgba(0,212,170,0.5);">Reel</span>
+          <div class="phone-content">
+            <img src="assets/image76.jpg" alt="Collab Ca Fremder Yas"/>
+          </div>
+          <div class="phone-overlay">
+            <div class="user">
+              <div class="dot"><img src="assets/image6.jpg"/></div>
+              <div class="h">@cafremder + @yasyassine</div>
+            </div>
+            <div class="kpi">
+              <span><b>1,4M</b> views</span>
+              <span><b>10K</b> compart.</span>
+              <span><b>33,81%</b> tx. alc.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: ESTIMATED vs REAL
+     ============================================================ -->
+<section class="vs-section" id="vs">
+  <div class="wrap">
+    <div class="section-label reveal">Planejado x Entregue</div>
+    <h2 class="section-title reveal delay-1">A campanha <em>superou</em> as projeções.<br/>Em todas as dimensões.</h2>
+    <p class="section-lead reveal delay-2" style="max-width: 900px;">
+      Impactos <strong>193% acima</strong> do estimado. Alcance potencial 6,6% acima. CPM <strong>64% abaixo</strong>. Uma combinação eficiente entre squad, formato e mídia que gerou retorno desproporcional ao investido.
+    </p>
+
+    <!-- Impactos -->
+    <div class="vs-compare reveal delay-3">
+      <div class="vs-metric-label">
+        Impactos
+        <small>Views totais</small>
+      </div>
+      <div class="vs-bars">
+        <div class="vs-row est">
+          <div class="tag">Estimado</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="31"><span class="val">31M</span></div></div>
+        </div>
+        <div class="vs-row real">
+          <div class="tag">Real</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="100"><span class="val">90,8M</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-left: 212px; margin-bottom: 48px;" class="reveal delay-4">
+      <span class="vs-delta">↑ +193% vs estimado</span>
+    </div>
+
+    <!-- Alcance potencial -->
+    <div class="vs-compare reveal delay-3">
+      <div class="vs-metric-label">
+        Alcance Potencial
+        <small>Contas únicas</small>
+      </div>
+      <div class="vs-bars">
+        <div class="vs-row est">
+          <div class="tag">Estimado</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="93.8"><span class="val">62,9M</span></div></div>
+        </div>
+        <div class="vs-row real">
+          <div class="tag">Real</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="100"><span class="val">67,1M</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-left: 212px; margin-bottom: 48px;" class="reveal delay-4">
+      <span class="vs-delta">↑ +6,6% vs estimado</span>
+    </div>
+
+    <!-- CPM (reverse - lower is better) -->
+    <div class="vs-compare reveal delay-3">
+      <div class="vs-metric-label">
+        CPM
+        <small>Custo por mil impressões</small>
+      </div>
+      <div class="vs-bars">
+        <div class="vs-row est">
+          <div class="tag">Estimado</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="100"><span class="val">R$ 36,09</span></div></div>
+        </div>
+        <div class="vs-row real" style="position:relative;">
+          <div class="tag">Real</div>
+          <div class="barwrap"><div class="bar" data-bar-fill="35.5" style="background: linear-gradient(90deg, #00D4AA, #00998A); box-shadow: 0 0 40px rgba(0,212,170,0.3);"><span class="val">R$ 12,80</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-left: 212px; margin-bottom: 48px;" class="reveal delay-4">
+      <span class="vs-delta down">↓ -64% vs estimado</span>
+    </div>
+
+    <div class="vs-note reveal">
+      <strong>Leitura contextual:</strong> 6 conteúdos em TikTok receberam mídia paga — o que potencializa volume e acelera entrega. Mesmo considerando apenas orgânico, atingimos <strong>86% do impacto estimado</strong>, com taxas de alcance e engajamento acima da média, validando a assertividade do squad e a capacidade dos conteúdos de gerar atenção qualificada.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: INSIGHTS & APRENDIZADOS
+     ============================================================ -->
+<section class="insights" id="insights">
+  <div class="wrap">
+    <div class="section-label reveal">Insights & Aprendizados</div>
+    <h2 class="section-title reveal delay-1">O que aprendemos — <em>e levamos</em> adiante.</h2>
+
+    <div class="insights-grid">
+      <div class="insight-list">
+
+        <div class="insight-item reveal">
+          <h4>TikTok como <em>motor de escala</em>.</h4>
+          <p>Único formato com mídia foi responsável por <strong>87% das views totais</strong>. Impulsionamento + conteúdos nativos bem produzidos potencializaram o alcance numa plataforma jovem, culturalmente engajada e alinhada ao target de Nescafé Pró-Energy.</p>
+        </div>
+
+        <div class="insight-item reveal delay-1">
+          <div class="who">
+            <div class="av"><img src="assets/image13.jpg"/></div>
+            <span>@bguilobo · Pré-Estudo</span>
+          </div>
+          <h4>Autenticidade <em>vence</em> investimento.</h4>
+          <p>Com o mesmo valor de mídia aplicado em todos os influs, a @bguilobo se destacou por construir narrativa genuína, alinhada à sua série semanal de dicas para universitários. Resultado: <strong>+42M views, +4,7K compartilhamentos e +8,4K salvos</strong>. Conteúdo percebido como útil e orgânico.</p>
+        </div>
+
+        <div class="insight-item reveal delay-2">
+          <div class="who">
+            <div class="av"><img src="assets/image10.jpg"/></div>
+            <span>@cela · Pré-Treino</span>
+          </div>
+          <h4>Linguagem nativa <em>amplifica</em> alcance.</h4>
+          <p>O Reel orgânico da @cela surfou trend com humor característico e inseriu Nescafé de forma natural, conquistando <strong>+1,6M views</strong> e o 2º maior volume de compartilhamentos da campanha (3,2K).</p>
+        </div>
+
+        <div class="insight-item reveal delay-3">
+          <div class="who">
+            <div class="av"><img src="assets/image11.png"/></div>
+            <span>@bianca · Big Name</span>
+          </div>
+          <h4>Big Name como <em>credibilidade cultural</em>.</h4>
+          <p>Reels com segundo maior volume (967K views), destaque positivo em todos os formatos, e TikTok 100% orgânico que gerou o 3º maior engajamento. Mais do que alcance pago, entregou <strong>autoridade cultural e branding</strong>.</p>
+        </div>
+
+        <div class="insight-item reveal">
+          <h4>Bonificação = <em>ganho exponencial</em>.</h4>
+          <p>@bianca e @arthurito postaram Stories e @luhclaro um TikTok <strong>sem custo adicional</strong>, somando +352K contas alcançadas e gerando EMV de <strong>R$ 84,2K</strong>. As postagens espontâneas tornaram os conteúdos mais confiáveis e fluidos para a audiência.</p>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="takeaway-card reveal delay-2">
+          <div class="kicker">Aprendizado-Chave</div>
+          <h3>Mídia garante escala. Mas conteúdo alinhado ao criador é o que gera <em>impacto orgânico sustentável</em>.</h3>
+          <p>A campanha provou que <strong>autenticidade e liberdade criativa</strong> não são poesia — são multiplicadores mensuráveis de performance. Quando squad + formato + narrativa convergem, o resultado transcende o impulsionamento.</p>
+          <div class="takeaway-mantra">
+            Não há atalho pra cultura. Mas há equipe pra achar o caminho certo na hora certa.
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: BENCHMARKS (REFERENCE)
+     ============================================================ -->
+<section class="benchmarks">
+  <div class="wrap">
+    <div class="section-label reveal">Referências de Mercado</div>
+    <h2 class="section-title reveal delay-1" style="font-size: clamp(32px, 4vw, 54px);">Os números que usamos pra comparar.</h2>
+    <p class="section-lead reveal delay-2" style="margin-bottom: 60px;">
+      Taxas de referência por formato e faixa de seguidores — usadas pra avaliar a campanha versus média de mercado. Fontes: Rivaliq 2024 e Social Insider 2023.
+    </p>
+
+    <div class="benchmarks-grid">
+      <div class="bench-card reveal">
+        <h4><b>Reels</b> · Alcance</h4>
+        <div class="bench-table">
+          <div>1k – 10k</div><div>19,20%</div>
+          <div>10k – 50k</div><div>10,10%</div>
+          <div>50k – 200k</div><div>6,90%</div>
+          <div>200k+</div><div style="color:var(--accent);">5,50%</div>
+        </div>
+        <div class="bench-table-source">Rivaliq 2024</div>
+      </div>
+
+      <div class="bench-card reveal delay-1">
+        <h4><b>Stories</b> · Alcance</h4>
+        <div class="bench-table">
+          <div>1k – 10k</div><div>6,50%</div>
+          <div>10k – 50k</div><div>2,60%</div>
+          <div>50k – 200k</div><div>1,60%</div>
+          <div>200k+</div><div style="color:var(--accent);">1,20%</div>
+        </div>
+        <div class="bench-table-source">Rivaliq 2024</div>
+      </div>
+
+      <div class="bench-card reveal delay-2">
+        <h4><b>TikTok</b> · Alcance</h4>
+        <div class="bench-table">
+          <div>1k – 5k</div><div>27,10%</div>
+          <div>10k – 50k</div><div>12,60%</div>
+          <div>50k – 100k</div><div>8,60%</div>
+          <div>100k+</div><div style="color:var(--accent);">6,00%</div>
+        </div>
+        <div class="bench-table-source">Social Insider 2023</div>
+      </div>
+
+      <div class="bench-card reveal">
+        <h4><b>Reels</b> · Engajamento</h4>
+        <div class="bench-table">
+          <div>1k – 10k</div><div>5,90%</div>
+          <div>10k – 50k</div><div>4,70%</div>
+          <div>50k – 200k</div><div>4,70%</div>
+          <div>200k+</div><div style="color:var(--accent);">4,60%</div>
+        </div>
+        <div class="bench-table-source">Rivaliq 2024</div>
+      </div>
+
+      <div class="bench-card reveal delay-1">
+        <h4><b>Stories</b> · Engajamento</h4>
+        <div class="bench-table">
+          <div>1k – 10k</div><div>2,05%</div>
+          <div>10k – 50k</div><div>0,71%</div>
+          <div>50k – 500k</div><div>0,59%</div>
+          <div>1M+</div><div style="color:var(--accent);">0,70%</div>
+        </div>
+        <div class="bench-table-source">Rivaliq 2023</div>
+      </div>
+
+      <div class="bench-card reveal delay-2">
+        <h4><b>TikTok</b> · Engajamento</h4>
+        <div class="bench-table">
+          <div>1k – 5k</div><div>3,20%</div>
+          <div>10k – 50k</div><div>2,90%</div>
+          <div>50k – 200k</div><div>3,10%</div>
+          <div>200k – 1M</div><div style="color:var(--accent);">4,30%</div>
+        </div>
+        <div class="bench-table-source">Rivaliq 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CLOSING
+     ============================================================ -->
+<section class="closing">
+  <div class="closing-eyebrow reveal">Nescafé × Publination · Jan 2026</div>
+  <h2 class="reveal delay-1">Pro <em>próximo</em> Pré-Tudo.</h2>
+  <p class="reveal delay-2">Esse foi só o primeiro capítulo. A cultura do "antes do momento" continua se expandindo — e a Nescafé permanece no centro dela. Obrigado pela confiança. Vamos pro próximo.</p>
+  <div class="sig reveal delay-3">
+    <span class="name">Publination</span>
+    <span class="label">Influencer Marketing · Estratégia · Cultura</span>
+  </div>
+  <div class="closing-meta reveal delay-4">
+    <span>RELATÓRIO <b>Jan 2026</b></span>
+    <span>CAMPANHA <b>Nescafé Pró-Energy · Pré-Tudo</b></span>
+    <span>SQUAD <b>11 influenciadores</b></span>
+    <span>ENTREGA <b>109 conteúdos · 4 formatos</b></span>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   PROGRESS BAR + SIDE NAV VISIBILITY + ACTIVE SECTION
+   ============================================================ */
+const progress = document.getElementById('progress');
+const sidenav = document.getElementById('sidenav');
+const sections = Array.from(document.querySelectorAll('section[id]'));
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = pct + '%';
+
+  // Show sidenav after hero
+  const afterHero = h.scrollTop > 300;
+  const beforeClose = pct < 94;
+  sidenav.classList.toggle('visible', afterHero && beforeClose);
+
+  // Active link based on viewport center
+  const center = h.scrollTop + window.innerHeight * 0.4;
+  let active = null;
+  for (const s of sections) {
+    const top = s.offsetTop;
+    if (top <= center) active = s.id;
+  }
+  if (active) {
+    sidenav.querySelectorAll('a').forEach(a => {
+      a.classList.toggle('active', a.dataset.target === active);
+    });
+  }
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-in');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============================================================
+   COUNTER ANIMATION
+   ============================================================ */
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const decimals = parseInt(el.dataset.decimals || '0', 10);
+  const suffix = el.dataset.suffix || '';
+  const prefix = el.dataset.prefix || '';
+  const duration = 1600;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = target * eased;
+    el.textContent = prefix + formatNum(val, decimals) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function formatNum(n, decimals) {
+  if (decimals > 0) {
+    return n.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  }
+  // If target >= 1M => show as X,XM; if >= 1000 => X.XXX
+  const abs = Math.abs(n);
+  if (abs >= 1_000_000) {
+    return (n / 1_000_000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'M';
+  }
+  if (abs >= 1000) {
+    return Math.round(n).toLocaleString('pt-BR');
+  }
+  return Math.round(n).toLocaleString('pt-BR');
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' });
+document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+/* ============================================================
+   ANIMATED FILL BARS
+   ============================================================ */
+const fillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const val = e.target.dataset.fill || '100';
+      setTimeout(() => { e.target.style.width = val + '%'; }, 200);
+      fillObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-fill]').forEach(el => fillObserver.observe(el));
+
+/* ============================================================
+   VS BARS (Estimated vs Real)
+   ============================================================ */
+const vsBarObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const val = e.target.dataset.barFill || '100';
+      setTimeout(() => { e.target.style.width = val + '%'; }, 200);
+      vsBarObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-bar-fill]').forEach(el => vsBarObserver.observe(el));
+
+/* ============================================================
+   FORMAT TABS
+   ============================================================ */
+const formatTabs = document.getElementById('formatTabs');
+if (formatTabs) {
+  formatTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.format-tab');
+    if (!btn) return;
+    formatTabs.querySelectorAll('.format-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.format-panel').forEach(p => {
+      p.classList.toggle('active', p.dataset.panel === tab);
+    });
+  });
+}
+
+/* ============================================================
+   SQUAD FILTER
+   ============================================================ */
+const filterBar = document.getElementById('filterBar');
+const squadGrid = document.getElementById('squadGrid');
+if (filterBar && squadGrid) {
+  filterBar.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-chip');
+    if (!btn) return;
+    filterBar.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    squadGrid.querySelectorAll('.influ-card').forEach(card => {
+      const clusters = (card.dataset.cluster || '').split(' ');
+      if (filter === 'all' || clusters.includes(filter)) {
+        card.classList.remove('filter-hidden');
+      } else {
+        card.classList.add('filter-hidden');
+      }
+    });
+  });
+}
+
+/* ============================================================
+   BIG NUMBERS SCOPE TOGGLE (Total vs Orgânico)
+   ============================================================ */
+const scopeToggle = document.getElementById('scopeToggle');
+if (scopeToggle) {
+  scopeToggle.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    scopeToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const scope = btn.dataset.scope;
+
+    document.querySelectorAll('[data-counter]').forEach(el => {
+      const newTarget = el.dataset['scope' + (scope === 'total' ? 'Total' : 'Org')];
+      if (newTarget) {
+        el.dataset.target = newTarget;
+        // animate to new value
+        animateCounter(el);
+      }
+    });
+
+    // update copy
+    const heroSub = document.getElementById('heroSub');
+    if (scope === 'org') {
+      heroSub.textContent = 'Apenas conteúdo orgânico — sem impulsionamento';
+      document.getElementById('c1').textContent = '12,6M';
+      document.getElementById('c2').textContent = '2,4M';
+      document.getElementById('c3').textContent = 'R$ 84,2K';
+      document.getElementById('alc-tx').textContent = '6,56%';
+      document.getElementById('shr').textContent = '28.288';
+      // update badge
+      document.getElementById('bad-alcance').innerHTML = '↑ +19% vs média mercado';
+      document.getElementById('bad-eng').innerHTML = '↑ +27% vs média mercado';
+      document.getElementById('bad-eng').classList.remove('neg');
+      // update benchmark fill positions for org values
+      document.querySelectorAll('.benchmark-bar .fill').forEach(el => {
+        el.style.width = '12%';
+      });
+    } else {
+      heroSub.textContent = 'Acumulado total — campanha + oportunidade';
+      document.getElementById('c1').textContent = '90,8M';
+      document.getElementById('c2').textContent = '2,4M';
+      document.getElementById('c3').textContent = 'R$ 84,2K';
+      document.getElementById('alc-tx').textContent = '53,23%';
+      document.getElementById('shr').textContent = '36.636';
+      document.getElementById('bad-alcance').innerHTML = '↑ +867% vs média mercado';
+      document.getElementById('bad-eng').innerHTML = 'Mídia contida · impulsionamento';
+      document.getElementById('bad-eng').classList.add('neg');
+      document.querySelectorAll('.benchmark-bar .fill').forEach(el => {
+        el.style.width = '100%';
+      });
+    }
+  });
+}
+</script>
+
+</body>
+</html>
